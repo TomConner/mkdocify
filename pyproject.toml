@@ -8,6 +8,7 @@ dependencies = [
     "mkdocs-material>=9.5",
     "prompt-toolkit>=3.0",
     "pypdf>=4.0",
+    "watchdog>=6.0",
 ]
 
 [build-system]
@@ -19,4 +20,3 @@ mkdocify = "mkdocify:cli.main"
 
 [tool.uv]
 package = true
-

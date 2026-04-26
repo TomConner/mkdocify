@@ -1,0 +1,20 @@
+services:
+  watch:
+    build: .
+    working_dir: ${MKDOCIFY_SITE_DIR:-/workspace/sites/it-archive}
+    command: mkdocify watch
+    volumes:
+      - .:/workspace
+      - ${MKDOCIFY_ARCHIVE_DIR:-/mnt/c/Users/tomco/OneDrive/IncomeTax}:${MKDOCIFY_ARCHIVE_DIR:-/mnt/c/Users/tomco/OneDrive/IncomeTax}:ro
+
+  serve:
+    build: .
+    working_dir: ${MKDOCIFY_SITE_DIR:-/workspace/sites/it-archive}
+    command: mkdocs serve -a 0.0.0.0:8000
+    depends_on:
+      - watch
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+      - ${MKDOCIFY_ARCHIVE_DIR:-/mnt/c/Users/tomco/OneDrive/IncomeTax}:${MKDOCIFY_ARCHIVE_DIR:-/mnt/c/Users/tomco/OneDrive/IncomeTax}:ro

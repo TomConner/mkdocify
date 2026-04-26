@@ -51,9 +51,14 @@ mkdocify build
 mkdocs build
 ```
 
-### TODO: Serve the site with live updates
+### Serve the site with live updates
 ```sh
-mkdocify watch &  # Not yet implemented
+mkdocify watch
+```
+
+In another terminal:
+
+```sh
 mkdocs serve
 ```
 
@@ -96,6 +101,29 @@ and configuration
 
 `mkdocs serve` serves the site locally
 - updates via `mkdocify build` appear in browser
+
+`mkdocify watch` rebuilds the generated docs and nav whenever files under
+`extra.archive_location` change.
+
+## Docker Compose live updates
+
+Run the watcher and MkDocs dev server together:
+
+```sh
+docker compose up --build
+```
+
+The compose file defaults to serving `sites/it-archive` and publishing MkDocs
+on port `8000`. Override these environment variables as needed:
+
+```sh
+MKDOCIFY_SITE_DIR=/workspace/sites/it-archive
+MKDOCIFY_ARCHIVE_DIR=/mnt/c/Users/tomco/OneDrive/IncomeTax
+```
+
+`MKDOCIFY_ARCHIVE_DIR` should match the absolute path used in
+`extra.archive_location` so the same archive path is mounted inside the
+container.
 
 ## Mkdocify assumes this site is private and can run offline.
 

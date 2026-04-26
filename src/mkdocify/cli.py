@@ -60,3 +60,18 @@ def init():
 def build():
     """Build the MkDocs site index."""
     generate_nav_and_docs(Path('.'))
+
+
+@main.command()
+@click.option(
+    "--debounce",
+    default=1.0,
+    show_default=True,
+    type=float,
+    help="Seconds to wait after the last file change before rebuilding.",
+)
+def watch(debounce: float):
+    """Watch the archive and rebuild the MkDocs site index."""
+    from .watcher import watch_and_build
+
+    watch_and_build(Path("."), debounce_seconds=debounce)

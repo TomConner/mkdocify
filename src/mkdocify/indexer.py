@@ -61,6 +61,7 @@ class FilePage:
 class MkDocsPaths:
     mkdocs_yml: Path
     docs_dir: Path
+    site_dir: Path
     archive_root: Path
 
 
@@ -76,6 +77,7 @@ def load_mkdocs_paths(site_root: Path) -> MkDocsPaths:
     config = yaml.safe_load(mkdocs_yml.read_text(encoding="utf-8")) or {}
     base_dir = mkdocs_yml.parent.resolve()
     docs_dir = resolve_config_path(base_dir, config.get("docs_dir"), "docs")
+    site_dir = resolve_config_path(base_dir, config.get("site_dir"), "site")
 
     extra = config.get("extra") or {}
     archive_location = extra.get("archive_location")
@@ -85,7 +87,12 @@ def load_mkdocs_paths(site_root: Path) -> MkDocsPaths:
     if not archive_root.is_dir():
         raise RuntimeError(f"Archive root is not a directory: {archive_root}")
 
-    return MkDocsPaths(mkdocs_yml=mkdocs_yml, docs_dir=docs_dir, archive_root=archive_root)
+    return MkDocsPaths(
+        mkdocs_yml=mkdocs_yml,
+        docs_dir=docs_dir,
+        site_dir=site_dir,
+        archive_root=archive_root,
+    )
 
 
 def display_path(path: Path, base_dir: Path) -> str:
@@ -217,11 +224,15 @@ def title_for(path: Path) -> str:
 
 
 def should_skip_dir(path: Path) -> bool:
-    return False #path.name in EXCLUDE_DIRS
+    return path.name.startswith(".")
 
 
 def should_skip_file(path: Path) -> bool:
-    return path.name in EXCLUDE_FILES or path.name.startswith("~$")
+    return (
+        path.name.startswith(".")
+        or path.name in EXCLUDE_FILES
+        or path.name.startswith("~$")
+    )
 
 
 def ensure_clean_docs_dir(docs_dir: Path,

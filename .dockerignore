@@ -1,0 +1,8 @@
+.git
+.venv
+.codex
+dist
+site
+sites/*/docs
+sites/*/site
+__pycache__
