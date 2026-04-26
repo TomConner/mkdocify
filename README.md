@@ -15,7 +15,20 @@ pip install mkdocs mkdocify
 ```
 ### Install with uv
 ```sh
-uv tool install mkdocs mkdocify
+uv tool install mkdocs --with mkdocs-material
+uv tool install mkdocify
+```
+
+`uv tool install mkdocs mkdocify` is not sufficient. `uv` installs those as
+separate tool environments, so the `mkdocs` executable will not see the
+`mkdocs-material` theme that is installed as a dependency of `mkdocify`.
+
+If `mkdocs build` or `mkdocs serve` fails with `Unrecognised theme name:
+'material'`, reinstall the `mkdocs` tool with the theme in the same
+environment:
+
+```sh
+uv tool install --reinstall mkdocs --with mkdocs-material
 ```
 
 ## Usage
