@@ -1,0 +1,7 @@
+sites/
+.venv/
+.cache/
+__pycache__/
+*.pyc
+/.vscode
+/.codex

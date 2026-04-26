@@ -1,0 +1,30 @@
+site_name: {{ archive_name }} Document Archive
+site_description: Local static archive for {{ archive_name }} documents.
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+extra:
+  archive_location: {{ archive_location }}
+
+theme:
+  name: material
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/archive.css
+
+nav:
+  # BEGIN GENERATED NAV
+  # END GENERATED NAV
+

@@ -1,0 +1,22 @@
+[project]
+name = "mkdocify"
+version = "0.1.1"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.0",
+    "jinja2>=3.1.6",
+    "mkdocs-material>=9.5",
+    "prompt-toolkit>=3.0",
+    "pypdf>=4.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12"]
+build-backend = "uv_build"
+
+[project.scripts]
+mkdocify = "mkdocify:cli.main"
+
+[tool.uv]
+package = true
+
