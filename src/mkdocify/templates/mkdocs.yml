@@ -14,6 +14,14 @@ theme:
     - navigation.sections
     - content.code.copy
 
+plugins:
+  - search
+      enabled: true
+  - privacy
+      enabled: true
+  - tags
+      enabled: true
+
 markdown_extensions:
   - attr_list
   - md_in_html
