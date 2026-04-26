@@ -13,13 +13,14 @@ theme:
     - navigation.indexes
     - navigation.sections
     - content.code.copy
-
+    - navigation.tabs
+    - navigation.tabs.sticky
 plugins:
-  - search
+  - search:
       enabled: true
-  - privacy
+  - privacy:
       enabled: true
-  - tags
+  - tags:
       enabled: true
 
 markdown_extensions:
